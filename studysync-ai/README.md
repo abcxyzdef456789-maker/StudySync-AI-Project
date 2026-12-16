@@ -119,10 +119,10 @@ GitHub Pages hosts the frontend; it does not run the FastAPI backend. This repos
 1. In Render, create a Blueprint from this repository and apply `render.yaml`. The backend service uses a paid Render instance and persistent disk so it does not sleep and local account data survives restarts.
 2. Set `MONGODB_URI` for the Render service to a MongoDB deployment URI (for example, MongoDB Atlas) so study progress is persistent. Set `GEMINI_API_KEY` if you want AI-generated features.
 3. After the Render service is healthy, copy its public URL and add `/api` to it (for example, `https://studysync-api.onrender.com/api`).
-4. In GitHub, open **Settings → Secrets and variables → Actions → Variables** and create `VITE_API_BASE_URL` with that full API URL.
+4. In GitHub, open **Settings → Secrets and variables → Actions → Variables** and create `VITE_API_BASE_URL` with that full API URL. This is required for backend-powered features; the frontend can still be published without it.
 5. In **Settings → Pages**, set the source to **GitHub Actions**. Push to `main` or manually run the **Deploy frontend to GitHub Pages** workflow.
 
-The GitHub Actions build checks that `VITE_API_BASE_URL` is set to an HTTPS URL ending in `/api`; the Render backend is configured to allow requests from this GitHub Pages site. The Vite `/api` proxy is only for local development; `localhost` is not reachable by other devices.
+The deployment workflow builds the frontend and publishes its `dist` output (whether the frontend is at the repository root or under `studysync-ai/`). The Vite `/api` proxy is only for local development; `localhost` is not reachable by other devices.
 
 ---
 
